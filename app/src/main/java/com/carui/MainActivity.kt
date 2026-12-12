@@ -1,4 +1,4 @@
-package com.carui
+package com.custom.carui
 
 import android.Manifest
 import android.content.Context
@@ -21,6 +21,7 @@ import androidx.core.app.ActivityCompat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.custom.carui.R
 
 class MainActivity : AppCompatActivity(), LocationListener {
 
