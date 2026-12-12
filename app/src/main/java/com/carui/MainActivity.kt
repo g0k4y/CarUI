@@ -1,4 +1,4 @@
-package com.custom.carui
+package com.carui
 
 import android.Manifest
 import android.content.Context
@@ -44,6 +44,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
     }
 
     private fun enableImmersiveMode() {
+        @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = (
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
             or View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -62,7 +63,6 @@ class MainActivity : AppCompatActivity(), LocationListener {
     }
 
     private fun setupButtons() {
-        // Bluetooth AVRCP Medya Komutları (Telefonda uygulama gerektirmez)
         findViewById<ImageButton>(R.id.btnPrev).setOnClickListener {
             sendMediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS)
         }
@@ -73,7 +73,6 @@ class MainActivity : AppCompatActivity(), LocationListener {
             sendMediaKey(KeyEvent.KEYCODE_MEDIA_NEXT)
         }
 
-        // Navigasyon (Google Maps veya yüklü harita uygulaması)
         val openMap = View.OnClickListener {
             val mapIntent = packageManager.getLaunchIntentForPackage("com.google.android.apps.maps")
                 ?: Intent(Intent.ACTION_VIEW)
@@ -82,12 +81,10 @@ class MainActivity : AppCompatActivity(), LocationListener {
         findViewById<ImageButton>(R.id.btnNav).setOnClickListener(openMap)
         findViewById<TextView>(R.id.btnLaunchMaps).setOnClickListener(openMap)
 
-        // Telefon / Bluetooth Arama Ekranı
         findViewById<ImageButton>(R.id.btnPhone).setOnClickListener {
             startActivity(Intent(Intent.ACTION_DIAL))
         }
 
-        // Sistem Ayarları
         findViewById<ImageButton>(R.id.btnSettings).setOnClickListener {
             startActivity(Intent(Settings.ACTION_SETTINGS))
         }
