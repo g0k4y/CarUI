@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D0F14"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <!-- SOL DOCK (Hızlı Erişim Çubuğu) -->
+    <LinearLayout
+        android:layout_width="76dp"
+        android:layout_height="match_parent"
+        android:background="#161A23"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingVertical="12dp">
+
+        <TextView
+            android:id="@+id/txtClock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="17:06"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtSpeed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="0 km/h"
+            android:textColor="#38BDF8"
+            android:textSize="13sp" />
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="1dp"
+            android:layout_marginVertical="14dp"
+            android:background="#2A303C" />
+
+        <ImageButton
+            android:id="@+id/btnNav"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_dock_btn"
+            android:src="@android:drawable/ic_dialog_map"
+            android:tint="#FFFFFF" />
+
+        <ImageButton
+            android:id="@+id/btnPhone"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_dock_btn"
+            android:src="@android:drawable/sym_action_call"
+            android:tint="#4ADE80" />
+
+        <ImageButton
+            android:id="@+id/btnApps"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_dock_btn"
+            android:src="@android:drawable/ic_dialog_dialer"
+            android:tint="#FFFFFF" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_dock_btn"
+            android:src="@android:drawable/ic_menu_preferences"
+            android:tint="#94A3B8" />
+    </LinearLayout>
+
+    <!-- ORTA KART: NAVİGASYON / HIZ & DURUM -->
+    <LinearLayout
+        android:id="@+id/cardMap"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginHorizontal="10dp"
+        android:layout_weight="1.35"
+        android:background="#161A23"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="NAVİGASYONU BAŞLAT"
+            android:textColor="#94A3B8"
+            android:textSize="13sp"
+            android:letterSpacing="0.1" />
+
+        <TextView
+            android:id="@+id/btnLaunchMaps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#0284C7"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="12dp"
+            android:text="Haritalar'ı Aç"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- SAĞ KART: BLUETOOTH MEDYA KONTROLÜ -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="#161A23"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BLUETOOTH SES"
+            android:textColor="#38BDF8"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtTrackTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:ellipsize="marquee"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="Bağlı Cihaz Bekleniyor..."
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtArtist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:text="Telefon Bluetooth ile bağlandığında otomatik oynatılır"
+            android:textColor="#94A3B8"
+            android:textSize="14sp" />
+
+        <!-- MEDYA BUTONLARI (Donanımsal KeyEvent Gönderir) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnPrev"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_dock_btn"
+                android:src="@android:drawable/ic_media_previous"
+                android:tint="#FFFFFF" />
+
+            <ImageButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginHorizontal="18dp"
+                android:background="#0284C7"
+                android:src="@android:drawable/ic_media_play"
+                android:tint="#FFFFFF" />
+
+            <ImageButton
+                android:id="@+id/btnNext"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_dock_btn"
+                android:src="@android:drawable/ic_media_next"
+                android:tint="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
